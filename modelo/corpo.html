@@ -1,0 +1,66 @@
+<div class="cv gv">
+  <div class="gv-topo"><b>Painel de Convênios</b><span>Ação orçamentária 2798</span></div>
+  <p class="gv-nota">Este não é um site oficial do governo federal. É uma análise própria, feita com dados abertos do Transferegov.</p>
+  <header class="gv-faixa">
+    <h1 id="titulo">Ação 2798: <span data-draw="t-firmado" data-source="resumo" data-field="firmado" data-row="0">—</span> firmados para compra de alimentos, <span data-draw="t-pct" data-source="resumo" data-field="pct" data-row="0">—</span> já pagos</h1>
+    <p class="cv-sub">Convênios e instrumentos semelhantes assinados desde 2008. Recorte: <span data-draw="recorte">—</span>. Dados de <span data-draw="dia" data-source="carga" data-field="dia" data-row="0">—</span>.</p>
+  </header>
+  <div class="cv gv-corpo">
+  <section class="gv-acoes" id="acoes">
+    <div class="cv-card gv-acao" id="acao-2798" data-embeddable><span>Ação 2798</span><h2>Aquisição e Distribuição de Alimentos da Agricultura Familiar para Promoção da Segurança Alimentar e Nutricional</h2><p><b data-draw="p2798" data-source="acoes" data-field="propostas" data-where="acao=2798">—</b> propostas e <b data-draw="a2798" data-source="acoes" data-field="assinados" data-where="acao=2798">—</b> instrumentos assinados, contando os anulados</p></div>
+  </section>
+  <div class="cv-filtros" id="filtros">
+    <label>Estado<select class="dash-select" id="f-uf" data-draw="f-uf"></select></label>
+    <label>Situação<select class="dash-select" id="f-grupo" data-draw="f-grupo"></select></label>
+    <label>Quem recebe<select class="dash-select" id="f-tipo" data-draw="f-tipo"></select></label>
+    <button type="button" id="limpar">Limpar filtros</button>
+  </div>
+  <section class="cv-kpis" id="numeros">
+    <div class="cv-card cv-kpi" id="k-firmado" data-embeddable><span>Repasse federal firmado</span><b data-draw="k-firmado" data-source="resumo" data-field="firmado" data-row="0">—</b><p>Em <span data-draw="k-n" data-source="resumo" data-field="n" data-row="0">—</span> instrumentos, sem os anulados</p></div>
+    <div class="cv-card cv-kpi" id="k-pago" data-embeddable><span>Já desembolsado</span><b data-draw="k-pago" data-source="resumo" data-field="desembolsado" data-row="0">—</b><p>Pago pela União até a data dos dados</p></div>
+    <div class="cv-card cv-kpi" id="k-exec" data-embeddable><span>Em execução</span><b data-draw="k-exec" data-source="resumo" data-field="n_exec" data-row="0">—</b><p><span data-draw="k-pend" data-source="resumo" data-field="a_pagar" data-row="0">—</span> ainda não desembolsados</p></div>
+    <div class="cv-card cv-kpi" id="k-rej" data-embeddable><span>Contas rejeitadas</span><b data-draw="k-rej" data-source="resumo" data-field="n_rej" data-row="0">—</b><p><span data-draw="k-rejv" data-source="resumo" data-field="v_rej" data-row="0">—</span> desembolsados nesses instrumentos</p></div>
+  </section>
+  <section class="cv-card" id="por-ano" data-embeddable>
+    <h2>Firmado e pago a cada ano</h2>
+    <p class="cv-sub">O pagamento costuma vir depois da assinatura, então o pago em um ano pode ser de instrumentos de anos anteriores.</p>
+    <div class="cv-leg"><span><i class="cv-c0"></i>Firmado no ano</span><span><i class="cv-c1"></i>Pago no ano</span></div>
+    <div class="cv-anos" data-draw="anos" data-source="por_ano"></div>
+  </section>
+  <div class="cv-duas">
+    <section class="cv-card" id="por-uf" data-embeddable>
+      <h2>Estados</h2>
+      <p class="cv-sub">Clique em um estado para filtrar o painel.</p>
+      <div class="cv-leg"><span><i class="cv-c0l"></i>Firmado</span><span><i class="cv-c0"></i>Pago</span></div>
+      <div class="cv-barras" data-draw="ufs" data-source="por_uf"></div>
+    </section>
+    <div class="cv" style="gap:var(--cds-gap-lg)">
+      <section class="cv-card" id="por-situacao" data-embeddable>
+        <h2>Situação</h2>
+        <p class="cv-sub">Clique em uma situação para filtrar o painel.</p>
+        <div class="cv-leg"><span><i class="cv-c0l"></i>Firmado</span><span><i class="cv-c0"></i>Pago</span></div>
+        <div class="cv-barras cv-largo" style="--rot:9em;min-height:0" data-draw="grupos" data-source="por_grupo"></div>
+      </section>
+      <section class="cv-card" id="por-tipo" data-embeddable>
+        <h2>Quem recebe</h2>
+        <p class="cv-sub">Clique em um tipo de proponente para filtrar o painel.</p>
+        <div class="cv-leg"><span><i class="cv-c0l"></i>Firmado</span><span><i class="cv-c0"></i>Pago</span></div>
+        <div class="cv-barras cv-largo" style="--rot:9em;min-height:0" data-draw="tipos" data-source="por_tipo"></div>
+      </section>
+    </div>
+  </div>
+  <section class="cv-card" id="instrumentos" data-embeddable>
+    <h2>Todos os instrumentos do recorte</h2>
+    <p class="cv-sub">Do maior para o menor valor firmado. O código da ação é o registrado no programa do Transferegov.</p>
+    <div class="cv-rol cv-alto"><table data-source="lista" data-row-key="nr"><thead><tr><th data-field="nr">Número</th><th data-field="proponente">Proponente</th><th data-field="ano">Ano</th><th data-field="codigo">Código</th><th data-field="situacao">Situação</th><th data-field="fim">Fim da vigência</th><th class="cv-n" data-field="firmado">Firmado</th><th class="cv-n" data-field="desembolsado">Pago</th></tr></thead><tbody data-draw="t-lista"></tbody></table></div>
+  </section>
+  <details id="notas"><summary>Como os números são calculados</summary>
+    <p>O Transferegov registra a ação no programa, não no instrumento. Entram aqui os instrumentos cujo programa traz 2798 em um dos dois blocos do código. Exemplo: em 20692798, 2069 é o programa de governo e 2798 é a ação.</p>
+    <p>Alguns códigos juntam duas ações, como 20GD2798 e 27988948 (programa Cisternas). O valor desses instrumentos entra inteiro, porque a base não separa a parte de cada ação.</p>
+    <p>Firmado é o valor de repasse da União, sem a contrapartida. Pago é o que a União desembolsou, não o que o proponente gastou. Os valores não são corrigidos pela inflação. Anulados ficam fora dos totais.</p>
+    <p>Este painel não mostra toda a despesa da ação: só o que passou por convênios e instrumentos semelhantes. Pagamentos do PAA por termo de adesão e repasses à Conab não estão nesta base.</p>
+    <p>O nome da ação é o que aparece nos programas cadastrados no Transferegov. O nome oficial pode mudar um pouco de um ano para outro.</p>
+  </details>
+  </div>
+  <footer class="gv-pe"><b>Fonte: dados abertos do Transferegov</b><span>Painel de análise própria. Não é um site oficial do governo federal.</span><span>Baixar os dados: <a href="dados/instrumentos.csv" download>instrumentos (CSV)</a> e <a href="dados/pagamentos.csv" download>pagamentos (CSV)</a></span></footer>
+</div>
