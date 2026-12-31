@@ -5,7 +5,7 @@ const dataBR = (s) => s.slice(0, 10).split('-').reverse().join('/');
 
 dash.calc('resumo', {inputs: ['instrumentos'], title: 'Totais do recorte', description: 'Soma dos instrumentos, sem anulados, com os filtros do painel.', fn: (instrumentos) => {
   const p = dash.params(), t = {firmado: 0, desembolsado: 0, pct: 0, n: 0, n_exec: 0, a_pagar: 0, n_rej: 0, v_rej: 0};
-  for (const r of instrumentos) if (r.grupo !== 'Cancelados' && (!p.linha || r.linha === p.linha) && (!p.uf || r.uf === p.uf) && (!p.grupo || r.grupo === p.grupo) && (!p.tipo || r.tipo === p.tipo)) {
+  for (const r of instrumentos) if (r.grupo !== 'Cancelados' && (!p.de || r.pactuacao >= p.de) && (!p.ate || r.pactuacao <= p.ate) && (!p.linha || r.linha === p.linha) && (!p.uf || r.uf === p.uf) && (!p.grupo || r.grupo === p.grupo) && (!p.tipo || r.tipo === p.tipo)) {
     t.firmado += +r.firmado; t.desembolsado += +r.desembolsado; t.n++;
     if (r.grupo === 'Em execução') { t.n_exec++; t.a_pagar += Math.max(0, r.firmado - r.desembolsado); }
     if (r.grupo === 'Contas rejeitadas') { t.n_rej++; t.v_rej += +r.desembolsado; }
@@ -16,7 +16,7 @@ dash.calc('resumo', {inputs: ['instrumentos'], title: 'Totais do recorte', descr
 dash.calc('por_linha', {inputs: ['instrumentos'], title: 'PAA Leite e outras ações', description: 'Com os demais filtros do painel, sem anulados.', fn: (instrumentos) => {
   const p = dash.params(), m = {};
   for (const linha of ['PAA Leite', 'Outras ações']) m[linha] = {linha, n: 0, firmado: 0, desembolsado: 0};
-  for (const r of instrumentos) if (r.grupo !== 'Cancelados' && (!p.uf || r.uf === p.uf) && (!p.grupo || r.grupo === p.grupo) && (!p.tipo || r.tipo === p.tipo)) {
+  for (const r of instrumentos) if (r.grupo !== 'Cancelados' && (!p.de || r.pactuacao >= p.de) && (!p.ate || r.pactuacao <= p.ate) && (!p.uf || r.uf === p.uf) && (!p.grupo || r.grupo === p.grupo) && (!p.tipo || r.tipo === p.tipo)) {
     const t = m[r.linha]; t.n++; t.firmado += +r.firmado; t.desembolsado += +r.desembolsado;
   }
   return Object.values(m);
@@ -28,35 +28,35 @@ dash.calc('geral', {inputs: ['por_linha'], title: 'Parte do PAA Leite', descript
 dash.calc('por_ano', {inputs: ['instrumentos', 'pagamentos'], title: 'Firmado e pago por ano', description: 'Firmado pelo ano da assinatura; pago pelo ano do desembolso.', fn: (instrumentos, pagamentos) => {
   const p = dash.params(), m = {}, no = new Set();
   for (let a = 2008; a <= Math.max(...instrumentos.map((r) => +r.ano)); a++) m[a] = {ano: a, firmado: 0, pago: 0};
-  for (const r of instrumentos) if (r.grupo !== 'Cancelados' && (!p.linha || r.linha === p.linha) && (!p.uf || r.uf === p.uf) && (!p.grupo || r.grupo === p.grupo) && (!p.tipo || r.tipo === p.tipo)) { no.add(r.nr); m[r.ano].firmado += +r.firmado; }
+  for (const r of instrumentos) if (r.grupo !== 'Cancelados' && (!p.de || r.pactuacao >= p.de) && (!p.ate || r.pactuacao <= p.ate) && (!p.linha || r.linha === p.linha) && (!p.uf || r.uf === p.uf) && (!p.grupo || r.grupo === p.grupo) && (!p.tipo || r.tipo === p.tipo)) { no.add(r.nr); m[r.ano].firmado += +r.firmado; }
   for (const r of pagamentos) if (no.has(r.nr)) m[r.ano].pago += +r.pago;
   return Object.values(m);
 }});
 dash.calc('por_uf', {inputs: ['instrumentos'], title: 'Totais por estado', description: 'Com os demais filtros do painel, sem anulados.', fn: (instrumentos) => {
   const p = dash.params(), m = {};
-  for (const r of instrumentos) if (r.grupo !== 'Cancelados' && (!p.linha || r.linha === p.linha) && (!p.grupo || r.grupo === p.grupo) && (!p.tipo || r.tipo === p.tipo)) {
+  for (const r of instrumentos) if (r.grupo !== 'Cancelados' && (!p.de || r.pactuacao >= p.de) && (!p.ate || r.pactuacao <= p.ate) && (!p.linha || r.linha === p.linha) && (!p.grupo || r.grupo === p.grupo) && (!p.tipo || r.tipo === p.tipo)) {
     const t = m[r.uf] ??= {uf: r.uf, firmado: 0, desembolsado: 0}; t.firmado += +r.firmado; t.desembolsado += +r.desembolsado;
   }
   return Object.values(m).sort((a, b) => b.firmado - a.firmado);
 }});
 dash.calc('por_grupo', {inputs: ['instrumentos'], title: 'Totais por situação', description: 'Com os demais filtros do painel, sem anulados.', fn: (instrumentos) => {
   const p = dash.params(), m = {};
-  for (const r of instrumentos) if (r.grupo !== 'Cancelados' && (!p.linha || r.linha === p.linha) && (!p.uf || r.uf === p.uf) && (!p.tipo || r.tipo === p.tipo)) {
+  for (const r of instrumentos) if (r.grupo !== 'Cancelados' && (!p.de || r.pactuacao >= p.de) && (!p.ate || r.pactuacao <= p.ate) && (!p.linha || r.linha === p.linha) && (!p.uf || r.uf === p.uf) && (!p.tipo || r.tipo === p.tipo)) {
     const t = m[r.grupo] ??= {grupo: r.grupo, firmado: 0, desembolsado: 0}; t.firmado += +r.firmado; t.desembolsado += +r.desembolsado;
   }
   return Object.values(m).sort((a, b) => b.firmado - a.firmado);
 }});
 dash.calc('por_tipo', {inputs: ['instrumentos'], title: 'Totais por tipo de proponente', description: 'Com os demais filtros do painel, sem anulados.', fn: (instrumentos) => {
   const p = dash.params(), m = {};
-  for (const r of instrumentos) if (r.grupo !== 'Cancelados' && (!p.linha || r.linha === p.linha) && (!p.uf || r.uf === p.uf) && (!p.grupo || r.grupo === p.grupo)) {
+  for (const r of instrumentos) if (r.grupo !== 'Cancelados' && (!p.de || r.pactuacao >= p.de) && (!p.ate || r.pactuacao <= p.ate) && (!p.linha || r.linha === p.linha) && (!p.uf || r.uf === p.uf) && (!p.grupo || r.grupo === p.grupo)) {
     const t = m[r.tipo] ??= {tipo: r.tipo, firmado: 0, desembolsado: 0}; t.firmado += +r.firmado; t.desembolsado += +r.desembolsado;
   }
   return Object.values(m).sort((a, b) => b.firmado - a.firmado);
 }});
 dash.calc('lista', {inputs: ['instrumentos'], title: 'Instrumentos do recorte', description: 'Um por linha, sem anulados, com os filtros do painel.', fn: (instrumentos) => {
   const p = dash.params();
-  return instrumentos.filter((r) => r.grupo !== 'Cancelados' && (!p.linha || r.linha === p.linha) && (!p.uf || r.uf === p.uf) && (!p.grupo || r.grupo === p.grupo) && (!p.tipo || r.tipo === p.tipo))
-    .map((r) => ({nr: r.nr, linha: r.linha, proponente: `${r.proponente} (${r.uf})`, ano: +r.ano, codigo: r.codigo, situacao: r.situacao, fim: r.fim, firmado: +r.firmado, desembolsado: +r.desembolsado}))
+  return instrumentos.filter((r) => r.grupo !== 'Cancelados' && (!p.de || r.pactuacao >= p.de) && (!p.ate || r.pactuacao <= p.ate) && (!p.linha || r.linha === p.linha) && (!p.uf || r.uf === p.uf) && (!p.grupo || r.grupo === p.grupo) && (!p.tipo || r.tipo === p.tipo))
+    .map((r) => ({nr: r.nr, linha: r.linha, proponente: `${r.proponente} (${r.uf})`, pactuacao: r.pactuacao, codigo: r.codigo, situacao: r.situacao, fim: r.fim, firmado: +r.firmado, desembolsado: +r.desembolsado}))
     .sort((a, b) => b.firmado - a.firmado);
 }});
 
@@ -84,7 +84,7 @@ for (const [letra, campo] of [['p', 'propostas'], ['a', 'assinados']]) for (cons
   const g = dash.data('acoes'), r = g.status === 'ok' && g.data.find((x) => x.acao === acao);
   el.textContent = r ? r[campo] : '—';
 });
-dash.draw('recorte', (el) => { const p = dash.params(), min = (x) => x && x.toLowerCase(); el.textContent = [p.uf || 'Brasil inteiro', p.linha === 'PAA Leite' ? p.linha : min(p.linha), min(p.grupo), min(p.tipo)].filter(Boolean).join(', '); });
+dash.draw('recorte', (el) => { const p = dash.params(), min = (x) => x && x.toLowerCase(); el.textContent = [p.uf || 'Brasil inteiro', p.linha === 'PAA Leite' ? p.linha : min(p.linha), min(p.grupo), min(p.tipo), p.de && `pactuados desde ${dataBR(p.de)}`, p.ate && `pactuados até ${dataBR(p.ate)}`].filter(Boolean).join(', '); });
 dash.draw('linhas', (el) => {
   const g = dash.data('por_linha'); if (g.status !== 'ok') { el.textContent = '—'; return; }
   const total = g.data.reduce((s, r) => s + r.firmado, 0), atual = dash.params().linha;
@@ -106,6 +106,10 @@ const seletor = (nome, campo, todos) => dash.draw(nome, (sel) => {
   sel.replaceChildren(new Option(todos, ''), ...v.map((x) => new Option(x, x)));
   sel.value = dash.params()[campo] || '';
   sel.onchange = () => dash.setParams({[campo]: sel.value});
+});
+for (const campo of ['de', 'ate']) dash.draw(`f-${campo}`, (el) => {
+  el.value = dash.params()[campo];
+  el.onchange = () => dash.setParams({[campo]: el.value});
 });
 seletor('f-linha', 'linha', 'Todas as linhas');
 seletor('f-uf', 'uf', 'Todos os estados');
@@ -171,8 +175,8 @@ const tabela = (nome, id, chave, cols) => dash.draw(nome, (tb) => {
   }
   tb.replaceChildren(...linhas.map((r) => {
     const tr = document.createElement('tr'); tr.dataset.key = r[chave];
-    tr.append(...cols.map(([k, f]) => { const td = document.createElement('td'); td.textContent = f ? f(r[k]) : r[k]; if (f && f !== dataBR) td.className = 'cv-n'; return td; }));
+    tr.append(...cols.map(([k, f]) => { const td = document.createElement('td'), t = f ? f(r[k]) : r[k]; if (k === 'nr') { const a = document.createElement('a'); a.href = `execucao.html#${r.nr}`; a.textContent = t; td.append(a); } else td.textContent = t; if (f && f !== dataBR) td.className = 'cv-n'; return td; }));
     return tr;
   }));
 });
-tabela('t-lista', 'lista', 'nr', [['nr'], ['proponente'], ['linha'], ['ano'], ['codigo'], ['situacao'], ['fim', dataBR], ['firmado', reais], ['desembolsado', reais]]);
+tabela('t-lista', 'lista', 'nr', [['nr'], ['proponente'], ['linha'], ['pactuacao', dataBR], ['codigo'], ['situacao'], ['fim', dataBR], ['firmado', reais], ['desembolsado', reais]]);

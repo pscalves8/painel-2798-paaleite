@@ -64,7 +64,7 @@
 .gv-divide h2{margin-bottom:2px}.gv-divide .cv-sub{margin-bottom:12px!important}
 .gv .cv-kpi b{font-family:inherit;font-weight:700;font-size:clamp(26px,3vw,34px);line-height:1.2;color:#1351b4}
 .gv .cv-filtros label{color:#333;font-weight:600}
-.gv .cv-filtros select{border:1px solid #888;border-radius:4px;background-color:#fff;color:#333;font-weight:400}
+.gv .cv-filtros :is(select,input){min-height:40px;font:inherit;padding:0 8px;border:1px solid #888;border-radius:4px;background-color:#fff;color:#333;font-weight:400}
 .gv .cv-filtros button{border:1px solid #1351b4;border-radius:100px;color:#1351b4;font-weight:600;padding:0 24px;background:#fff}
 .gv .cv-filtros button:hover{background:#e8effb}
 .gv .cv-lin:hover,.gv .cv-lin[aria-pressed=true]{background:#e8effb}
@@ -81,3 +81,12 @@ body{margin:0;background:#f8f8f8;font-size:16px;line-height:1.5}
 .cv{grid-template-columns:minmax(0,1fr)}
 .gv{--gv-m:max(16px,calc((100vw - 1200px)/2))}
 .gv-pe a{color:#fff}
+.gv-nav{display:flex;gap:4px 20px;flex-wrap:wrap}.gv-nav a{color:#1351b4;padding:6px 0;text-decoration:none;font-weight:600}.gv-nav a:hover{text-decoration:underline}.gv-nav a[aria-current]{border-bottom:3px solid #1351b4}
+.gv a:focus-visible,.gv input:focus-visible{outline:4px dashed #c2850c;outline-offset:2px}.gv td a{color:#1351b4;font-weight:600}
+.ex-inst{flex:1 1 320px}.ex-inst select{width:100%}
+.ex-ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px 24px;margin:12px 0 0}.ex-ficha dt{font-size:var(--cds-font-size-caption);color:#555}.ex-ficha dd{margin:0;font-weight:600}
+.ex-topo{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:start}
+.gv .ex-bt{border:1px solid #1351b4;border-radius:100px;color:#1351b4;font:inherit;font-weight:600;padding:8px 20px;background:#fff;cursor:pointer}.gv .ex-bt:hover{background:#e8effb}
+.gv .ex-alerta{background:#fff5c2;padding:12px 16px;border-radius:4px;margin-top:12px}
+.ex-desc{min-width:260px;overflow-wrap:anywhere}
+.gv tfoot td{font-weight:600;border-top:2px solid #888;background:#f0f0f0;position:sticky;bottom:0}

@@ -28,7 +28,8 @@ SELECT nr_convenio AS nr, nm_proponente AS proponente, munic_proponente AS munic
             'Prestação de Contas Aprovada com Ressalvas') THEN 'Contas concluídas'
        WHEN sit_convenio LIKE '%Prestação de Contas%' OR sit_convenio = 'Inadimplente' THEN 'Contas em aberto'
        ELSE 'Em execução' END AS grupo,
-  dia_fim_vigenc_conv AS fim, coalesce(vl_repasse_conv, 0) AS firmado, coalesce(vl_desembolsado_conv, 0) AS desembolsado
+  dia_assin_conv AS pactuacao, dia_fim_vigenc_conv AS fim, coalesce(vl_repasse_conv, 0) AS firmado, coalesce(vl_desembolsado_conv, 0) AS desembolsado,
+  objeto_proposta AS objeto
 FROM painel JOIN v USING (id_proposta) WHERE ind_assinado = 'SIM'""")
 n, d = con.execute("SELECT count(*), count(DISTINCT nr) FROM i").fetchone()
 assert n == d, "instrumento ligado a mais de um programa: os valores seriam somados em dobro"

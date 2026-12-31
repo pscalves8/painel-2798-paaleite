@@ -35,6 +35,7 @@ jobs:
           pip install -r requirements.txt
           python coleta.py
           python exportar_painel.py
+          python execucao.py
 
       - name: Montar o site
         run: python montar_site.py

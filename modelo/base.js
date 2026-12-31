@@ -1,7 +1,7 @@
 // Funções que o painel usa para ler dados, calcular, filtrar e desenhar.
 const dash = (() => {
   const dados = JSON.parse(document.getElementById('dados').textContent);
-  const calculos = {}, desenhos = [], padrao = {uf: '', grupo: '', tipo: '', linha: ''};
+  const calculos = {}, desenhos = [], padrao = {uf: '', grupo: '', tipo: '', linha: '', de: '', ate: ''};
   let filtros = {...padrao}, memoria = {}, pronto = false;
   const linhas = (id) => calculos[id] ? (memoria[id] ??= calculos[id].fn(...calculos[id].inputs.map(linhas))) : dados[id];
   const desenhar = () => {

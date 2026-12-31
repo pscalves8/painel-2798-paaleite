@@ -1,0 +1,59 @@
+<div class="cv gv">
+  <div class="gv-topo"><b>Painel de Convênios</b><nav class="gv-nav" aria-label="Páginas"><a href="./">Visão geral</a><a href="execucao.html" aria-current="page">Execução mensal</a></nav></div>
+  <p class="gv-nota">Este não é um site oficial do governo federal. É uma análise própria, feita com dados abertos do Transferegov.</p>
+  <header class="gv-faixa">
+    <h1 id="titulo">Execução mês a mês dos instrumentos</h1>
+    <p class="cv-sub">O que foi entregue, segundo os documentos fiscais, e o que foi pago em cada mês. Ação 2798. Dados de <span id="dia">—</span>.</p>
+  </header>
+  <div class="cv gv-corpo">
+    <div class="cv-filtros" id="filtros">
+      <label>Linha<select id="linha"></select></label>
+      <label>Estado<select id="uf"></select></label>
+      <label>Pactuação, de<input type="date" id="de"></label>
+      <label>Pactuação, até<input type="date" id="ate"></label>
+      <label class="ex-inst">Instrumento<select id="nr"></select></label>
+      <label>Ano da execução<select id="ano"></select></label>
+      <label>Mês da execução<select id="mes"></select></label>
+      <button type="button" id="limpar">Limpar filtros</button>
+    </div>
+    <section class="cv-card" id="ficha" hidden></section>
+    <section class="cv-card" id="metas" hidden>
+      <h2>O que foi previsto</h2>
+      <p class="cv-sub">Metas do plano de trabalho, com quantidade e valor planejados para todo o instrumento.</p>
+      <div class="cv-rol cv-alto"><table><thead><tr><th>Meta</th><th>Descrição</th><th class="cv-n">Quantidade</th><th>Unidade</th><th class="cv-n">Valor previsto</th><th>Início</th><th>Fim</th></tr></thead><tbody></tbody></table></div>
+    </section>
+    <section class="cv-card" id="grafico">
+      <h2>Recebido e pago a cada mês</h2>
+      <p class="cv-sub" id="g-sub"></p>
+      <div class="cv-leg"><span><i class="cv-c0"></i>Repasse da União</span><span><i class="cv-c1"></i>Pagamento a fornecedor</span></div>
+      <div class="cv-anos" id="g"></div>
+    </section>
+    <section class="cv-card" id="resumo">
+      <div class="ex-topo"><div><h2>Resumo por mês</h2><p class="cv-sub">Soma dos instrumentos escolhidos nos filtros.</p></div><button type="button" class="ex-bt" data-baixa="resumo">Baixar esta tabela</button></div>
+      <p class="ex-alerta">Os litros não são o total de leite entregue. Em vários instrumentos o mesmo leite aparece duas vezes: no pagamento ao produtor e no pagamento ao laticínio. Para medir a entrega, escolha um instrumento e use só uma das descrições.</p>
+      <div class="cv-rol cv-alto"><table><thead><tr><th>Mês</th><th class="cv-n">Litros nos documentos</th><th class="cv-n">Quilos nos documentos</th><th class="cv-n">Valor dos documentos</th><th class="cv-n">Repasse da União</th><th class="cv-n">Contrapartida</th><th class="cv-n">Pagamentos</th><th class="cv-n">Tributos</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+    </section>
+    <p class="cv-card" id="convite">Escolha um instrumento no filtro acima para ver a descrição de cada item, mês a mês.</p>
+    <section class="cv-card" id="fisica" hidden>
+      <div class="ex-topo"><div><h2>Execução física</h2><p class="cv-sub">Itens dos documentos fiscais, no mês de emissão.</p></div><button type="button" class="ex-bt" data-baixa="fisica">Baixar esta tabela</button></div>
+      <div class="cv-rol cv-alto"><table><thead><tr><th>Mês</th><th>Descrição</th><th class="cv-n">Quantidade</th><th>Unidade</th><th class="cv-n">Valor</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+      <button type="button" class="ex-bt" data-mais="fisica" hidden></button>
+    </section>
+    <section class="cv-card" id="financeira" hidden>
+      <div class="ex-topo"><div><h2>Execução financeira</h2><p class="cv-sub">Entradas e pagamentos, no mês em que ocorreram.</p></div><button type="button" class="ex-bt" data-baixa="financeira">Baixar esta tabela</button></div>
+      <div class="cv-filtros"><label>Movimento<select id="movimento"></select></label></div>
+      <div class="cv-rol cv-alto"><table><thead><tr><th>Mês</th><th>Movimento</th><th>Descrição</th><th class="cv-n">Valor</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+      <button type="button" class="ex-bt" data-mais="financeira" hidden></button>
+    </section>
+    <details id="notas"><summary>Como os números são calculados</summary>
+      <p>A data de pactuação é a data de assinatura do instrumento.</p>
+      <p>O Transferegov não publica um boletim mensal de execução física. Aqui, a execução física é a quantidade dos itens lançados nos documentos fiscais, como litros e quilos, no mês em que o documento foi emitido. Quando a data de emissão é anterior à assinatura, vale o mês do pagamento.</p>
+      <p>Alguns lançamentos são diferenças de preço ou reajustes e repetem a quantidade já lançada. As quantidades aparecem como foram registradas, sem correção.</p>
+      <p>As descrições são as digitadas pelo proponente. Itens com nomes quase iguais aparecem separados. Quando a descrição trazia CPF ou o nome de quem vendeu, essa informação foi retirada.</p>
+      <p>Um pagamento que cobre vários itens é dividido entre eles, na proporção do valor de cada um.</p>
+      <p>Lançamentos sem data na fonte aparecem como “Sem data” e somem quando você filtra por ano ou mês.</p>
+      <p>Os pagamentos incluem recursos da União, da contrapartida e de rendimentos, por isso podem passar do valor do repasse.</p>
+    </details>
+  </div>
+  <footer class="gv-pe"><b>Fonte: dados abertos do Transferegov</b><span>Painel de análise própria. Não é um site oficial do governo federal.</span><span>Baixar tudo, de todos os instrumentos: <a href="dados/execucao_fisica.csv" download>execução física (CSV)</a>, <a href="dados/execucao_financeira.csv" download>execução financeira (CSV)</a> e <a href="dados/metas.csv" download>metas (CSV)</a></span></footer>
+</div>

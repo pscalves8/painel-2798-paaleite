@@ -24,16 +24,20 @@ Para mudar o dia ou a hora, edite a linha `cron` em `.github/workflows/publicar.
 pip install -r requirements.txt
 python coleta.py            # baixa os dados (cerca de 250 MB)
 python exportar_painel.py   # calcula os CSVs do painel
+python execucao.py          # baixa e resume a execução mensal (cerca de 1,3 GB)
 python montar_site.py       # gera a pasta site/
 ```
 
-Depois, abra `site/index.html`.
+Depois, rode `python -m http.server -d site` e abra `http://localhost:8000`.
 
 ## O que os números incluem
 
 - Só convênios e instrumentos semelhantes registrados no Transferegov. Pagamentos do PAA por termo de adesão e repasses à Conab ficam de fora, então os valores não são a despesa total da ação.
 - O PAA Leite é separado pelo texto: entram nele os instrumentos que citam leite no nome do programa ou no objeto. Os demais ficam em "Outras ações".
 - Alguns programas juntam duas ações no mesmo código (`20GD2798` e `27988948`). O valor deles entra inteiro.
+- A data de pactuação é a data de assinatura do instrumento.
+- O Transferegov não publica execução física mensal. A página **Execução mensal** usa as quantidades dos itens dos documentos fiscais, no mês de emissão. O mesmo leite pode aparecer no pagamento ao produtor e no pagamento ao laticínio, então a soma dos litros não é o total entregue.
+- CPF e nome de pessoa física que vendeu ao programa são retirados das descrições.
 - Os valores não são corrigidos pela inflação.
 
 O gráfico usa a biblioteca [D3](https://d3js.org), com licença em `modelo/d3-LICENSE.txt`.

@@ -1,5 +1,5 @@
 <div class="cv gv">
-  <div class="gv-topo"><b>Painel de Convênios</b><span>Ação orçamentária 2798</span></div>
+  <div class="gv-topo"><b>Painel de Convênios</b><nav class="gv-nav" aria-label="Páginas"><a href="./" aria-current="page">Visão geral</a><a href="execucao.html">Execução mensal</a></nav></div>
   <p class="gv-nota">Este não é um site oficial do governo federal. É uma análise própria, feita com dados abertos do Transferegov.</p>
   <header class="gv-faixa">
     <h1 id="titulo">PAA Leite responde por <span data-draw="t-pct" data-source="geral" data-field="pct_leite" data-row="0">—</span> dos <span data-draw="t-firmado" data-source="geral" data-field="firmado" data-row="0">—</span> firmados na ação 2798</h1>
@@ -19,6 +19,8 @@
     <label>Estado<select class="dash-select" id="f-uf" data-draw="f-uf"></select></label>
     <label>Situação<select class="dash-select" id="f-grupo" data-draw="f-grupo"></select></label>
     <label>Quem recebe<select class="dash-select" id="f-tipo" data-draw="f-tipo"></select></label>
+    <label>Pactuação, de<input type="date" id="f-de" data-draw="f-de"></label>
+    <label>Pactuação, até<input type="date" id="f-ate" data-draw="f-ate"></label>
     <button type="button" id="limpar">Limpar filtros</button>
   </div>
   <section class="cv-kpis" id="numeros">
@@ -57,12 +59,13 @@
   </div>
   <section class="cv-card" id="instrumentos" data-embeddable>
     <h2>Todos os instrumentos do recorte</h2>
-    <p class="cv-sub">Do maior para o menor valor firmado. O código da ação é o registrado no programa do Transferegov.</p>
-    <div class="cv-rol cv-alto"><table data-source="lista" data-row-key="nr"><thead><tr><th data-field="nr">Número</th><th data-field="proponente">Proponente</th><th data-field="linha">Linha</th><th data-field="ano">Ano</th><th data-field="codigo">Código</th><th data-field="situacao">Situação</th><th data-field="fim">Fim da vigência</th><th class="cv-n" data-field="firmado">Firmado</th><th class="cv-n" data-field="desembolsado">Pago</th></tr></thead><tbody data-draw="t-lista"></tbody></table></div>
+    <p class="cv-sub">Clique no número para ver a execução mês a mês. O código da ação é o registrado no programa do Transferegov.</p>
+    <div class="cv-rol cv-alto"><table data-source="lista" data-row-key="nr"><thead><tr><th data-field="nr">Número</th><th data-field="proponente">Proponente</th><th data-field="linha">Linha</th><th data-field="pactuacao">Pactuação</th><th data-field="codigo">Código</th><th data-field="situacao">Situação</th><th data-field="fim">Fim da vigência</th><th class="cv-n" data-field="firmado">Firmado</th><th class="cv-n" data-field="desembolsado">Pago</th></tr></thead><tbody data-draw="t-lista"></tbody></table></div>
   </section>
   <details id="notas"><summary>Como os números são calculados</summary>
     <p>O Transferegov registra a ação no programa, não no instrumento. Entram aqui os instrumentos cujo programa traz 2798 em um dos dois blocos do código. Exemplo: em 20692798, 2069 é o programa de governo e 2798 é a ação.</p>
     <p>O Transferegov não tem um campo que separe o PAA Leite. Aqui, entram como PAA Leite os instrumentos que citam leite no nome do programa ou no objeto. Todos os demais ficam em outras ações, inclusive os que não detalham os alimentos comprados.</p>
+    <p>A data de pactuação é a data de assinatura do instrumento.</p>
     <p>Alguns códigos juntam duas ações, como 20GD2798 e 27988948 (programa Cisternas). O valor desses instrumentos entra inteiro, porque a base não separa a parte de cada ação.</p>
     <p>Firmado é o valor de repasse da União, sem a contrapartida. Pago é o que a União desembolsou, não o que o proponente gastou. Os valores não são corrigidos pela inflação. Anulados ficam fora dos totais.</p>
     <p>Este painel não mostra toda a despesa da ação: só o que passou por convênios e instrumentos semelhantes. Pagamentos do PAA por termo de adesão e repasses à Conab não estão nesta base.</p>
