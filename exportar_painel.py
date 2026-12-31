@@ -19,6 +19,8 @@ CREATE TEMP TABLE i AS
 SELECT nr_convenio AS nr, nm_proponente AS proponente, munic_proponente AS municipio, uf_proponente AS uf,
   CASE WHEN natureza_juridica LIKE '%Estadual%' THEN 'Governos estaduais'
        WHEN natureza_juridica LIKE '%Municipal%' THEN 'Prefeituras' ELSE 'Entidades e empresas públicas' END AS tipo,
+  -- A base não tem campo próprio para o PAA Leite: vale o nome do programa ou o objeto do convênio.
+  CASE WHEN regexp_matches(concat_ws(' ', programa, objeto_proposta), '(?i)leite|l[aá]cte') THEN 'PAA Leite' ELSE 'Outras ações' END AS linha,
   acao, codigo, programa, ano_assinatura AS ano, sit_convenio AS situacao,
   CASE WHEN sit_convenio IN ('Convênio Anulado', 'Convênio Rescindido', 'Cancelado') THEN 'Cancelados'
        WHEN sit_convenio = 'Prestação de Contas Rejeitada' THEN 'Contas rejeitadas'

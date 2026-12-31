@@ -12,7 +12,7 @@ for nome in ["instrumentos", "pagamentos", "acoes", "carga"]:
     with open(D / f"{nome}.csv", encoding="utf-8", newline="") as f:
         dados[nome] = list(csv.DictReader(f))
     assert dados[nome], f"{nome}.csv está vazio"
-usadas = ["nr", "proponente", "uf", "tipo", "codigo", "ano", "situacao", "grupo", "fim", "firmado", "desembolsado"]
+usadas = ["nr", "proponente", "uf", "linha", "tipo", "codigo", "ano", "situacao", "grupo", "fim", "firmado", "desembolsado"]
 dados["instrumentos"] = [{k: r[k] for k in usadas} for r in dados["instrumentos"]]
 # "<" escapado: nenhum texto dos dados consegue fechar a etiqueta <script>.
 embutido = json.dumps(dados, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")

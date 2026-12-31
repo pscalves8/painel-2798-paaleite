@@ -54,6 +54,14 @@
 .gv-acao{border-top:4px solid #1351b4!important}
 .gv-acao>span{font-size:var(--cds-font-size-caption);font-weight:600;color:#555}
 .gv-acao h2{margin:2px 0 8px;color:#333;font-size:18px}
+.gv-linhas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:var(--cds-gap-lg);min-height:150px}
+.gv-linha{display:grid;gap:2px;align-content:start;text-align:left;font:inherit;color:#333;background:#fff;border:2px solid transparent;border-radius:4px;box-shadow:0 1px 6px rgba(51,51,51,.16);padding:var(--cds-pad-lg);cursor:pointer}
+.gv-linha:hover{background:#e8effb}.gv-linha[aria-pressed=true]{border-color:#1351b4;background:#e8effb}
+.gv-linha strong{font-size:18px;font-weight:600}
+.gv-linha b{font-size:clamp(24px,3vw,34px);line-height:1.2;color:#1351b4}
+.gv-linha i{display:block;height:8px;border-radius:4px;background:#d0dcf0;margin:6px 0;overflow:hidden}.gv-linha i u{display:block;height:100%;background:#1351b4}
+.gv-linha small{font-size:var(--cds-font-size-caption);color:#555}
+.gv-divide h2{margin-bottom:2px}.gv-divide .cv-sub{margin-bottom:12px!important}
 .gv .cv-kpi b{font-family:inherit;font-weight:700;font-size:clamp(26px,3vw,34px);line-height:1.2;color:#1351b4}
 .gv .cv-filtros label{color:#333;font-weight:600}
 .gv .cv-filtros select{border:1px solid #888;border-radius:4px;background-color:#fff;color:#333;font-weight:400}

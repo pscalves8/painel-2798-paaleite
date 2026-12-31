@@ -32,6 +32,7 @@ Depois, abra `site/index.html`.
 ## O que os números incluem
 
 - Só convênios e instrumentos semelhantes registrados no Transferegov. Pagamentos do PAA por termo de adesão e repasses à Conab ficam de fora, então os valores não são a despesa total da ação.
+- O PAA Leite é separado pelo texto: entram nele os instrumentos que citam leite no nome do programa ou no objeto. Os demais ficam em "Outras ações".
 - Alguns programas juntam duas ações no mesmo código (`20GD2798` e `27988948`). O valor deles entra inteiro.
 - Os valores não são corrigidos pela inflação.
 
